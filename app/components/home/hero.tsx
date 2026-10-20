@@ -147,18 +147,11 @@ export default function Hero() {
               </div>
             </div>
 
-            <p className="mb-8 font-desc text-[14px] font-bold leading-5 text-white/90 md:text-[16px] md:leading-6">
-              Edumatrix Indonesia bangga mendukung generasi muda Indonesia dalam
-              meraih prestasi di Olimpiade Sains Nasional. Program kami
-              dirancang untuk mempersiapkan siswa dengan pengetahuan mendalam
-              dan keterampilan analitis yang tajam, memastikan mereka siap
-              menghadapi tantangan kompetisi sains terbesar di tanah air.
-              <br />
-              Melalui bimbingan intensif dan metode belajar yang inovatif, kami
-              membantu setiap peserta mencapai potensi maksimalnya, mengukir
-              prestasi gemilang, dan membawa nama harum bagi sekolah dan bangsa.
-              Bersama Edumatrix Indonesia, jadilah bagian dari perjalanan menuju
-              puncak prestasi di OSN!
+            <p className="mb-8 font-desc text-[14px] font-medium leading-6 text-white/90 md:text-[16px] md:leading-7">
+              Edumatrix Indonesia menyediakan bimbel OSN dan les privat
+              olimpiade untuk siswa SD, SMP, dan SMA. Persiapkan diri menghadapi
+              Olimpiade Sains Nasional bersama pengajar berpengalaman melalui
+              pembelajaran intensif, latihan soal, dan pendampingan personal.
             </p>
 
             <HeroCTAClient contacts={dummyContactCsData} />
@@ -166,13 +159,13 @@ export default function Hero() {
 
           <div className="flex items-center justify-center lg:w-1/2">
             <Image
-              src="/images/image-preview-landing-page.webp"
+              src="/images/image-preview-landing-page-mobile.webp"
               alt="Bimbel OSN dan les privat olimpiade Edumatrix untuk siswa SD SMP SMA"
-              width={1200}
-              height={1200}
+              width={480}
+              height={379}
+              sizes="(max-width: 1024px) 100vw, 50vw"
               priority
               fetchPriority="high"
-              sizes="(max-width: 1024px) 100vw, 50vw"
               className="h-auto w-full object-contain"
             />
           </div>

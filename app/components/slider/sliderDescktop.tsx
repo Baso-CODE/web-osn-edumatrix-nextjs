@@ -56,19 +56,19 @@ export default function SliderDesktop() {
       src: "/images/carousel/carousel-OSN_WEB-descktop.webp",
       alt: "Bimbingan belajar OSN terbaik untuk membantu anak Anda meraih prestasi dalam Olimpiade Sains Nasional.",
       width: 4015,
-      height: 2101,
+      height: 985,
     },
     {
       src: "/images/carousel/carousel-OSN_WEB2-descktop.webp",
       alt: "Persiapan Olimpiade Sains Nasional dengan tutor berpengalaman yang siap membantu anak Anda memahami materi OSN secara mendalam.",
       width: 4015,
-      height: 2101,
+      height: 985,
     },
     {
       src: "/images/carousel/carousel-OSN_WEB3-descktop.webp",
       alt: "Program belajar intensif dan terstruktur untuk Olimpiade Sains Nasional, dirancang khusus untuk meningkatkan kemampuan akademis anak Anda.",
-      width: 4015,
-      height: 2101,
+      width: 3986,
+      height: 978,
     },
   ];
 
@@ -109,8 +109,9 @@ export default function SliderDesktop() {
                   alt={item.alt}
                   width={item.width}
                   height={item.height}
-                  className="w-full h-full object-contain rounded-lg"
-                  priority={idx === 0}
+                  sizes="(max-width: 767px) 1px, (max-width: 1280px) 100vw, 1240px"
+                  loading="lazy"
+                  className="h-auto w-full rounded-lg object-contain"
                 />
               </Link>
             );

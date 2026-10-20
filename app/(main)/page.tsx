@@ -1,29 +1,46 @@
 import { Metadata } from "next";
+import dynamic from "next/dynamic";
 import Accordion from "../components/faq/Accordion";
-import GoldenTicketShowcase from "../components/goldenTicket";
-import AsalSekolahSiswaEdumatrix from "../components/home/asalSekolahSiswaEdumatrix";
 import Contact from "../components/home/contact";
-import Gallery from "../components/home/gallery";
 import Hero from "../components/home/hero";
 import JumlahSiswa from "../components/home/jumlahSiswa";
 import ListKota from "../components/home/lisKota";
 import ListSiswa from "../components/home/listSiswa";
-import MengapaHarusEdumatrix from "../components/home/mengapaHarusEdumatrix";
 import PaketBelajarOSN from "../components/home/paketBelajarOSN";
-import Pengajar from "../components/home/pengajar";
-import Pilihan from "../components/home/pilihan";
 import Program from "../components/home/programBelajar";
-import SekolahSiswa from "../components/home/sekolahSiswa";
-import SuccessStoryGrid from "../components/home/successStoryNotSlider";
-import TestimoniGrid from "../components/home/testimoniNotSlider";
-import TingkatPendidikan from "../components/home/tingkatPendidikan";
-import MediaMassa from "../components/mediaMassa/mediaMassa";
-import Promo from "../components/promo";
-import SliderDescktop from "../components/slider/sliderDescktop";
-import SliderMobile from "../components/slider/sliderMobile";
-import ImpactStatisticsOSN from "../components/statisticOSNEdumatrix/statisticOSNEDM";
-import TransformationOSN from "../components/TransformationOSN";
+import LazySliders from "../components/performance/LazySliders";
 import YouTubeShortEmbed from "../components/YouTubeShortEmbed";
+
+const TingkatPendidikan = dynamic(
+  () => import("../components/home/tingkatPendidikan"),
+);
+const Pilihan = dynamic(() => import("../components/home/pilihan"));
+const MengapaHarusEdumatrix = dynamic(
+  () => import("../components/home/mengapaHarusEdumatrix"),
+);
+const Pengajar = dynamic(() => import("../components/home/pengajar"));
+const Gallery = dynamic(() => import("../components/home/gallery"));
+const SuccessStoryGrid = dynamic(
+  () => import("../components/home/successStoryNotSlider"),
+);
+const TestimoniGrid = dynamic(
+  () => import("../components/home/testimoniNotSlider"),
+);
+const TransformationOSN = dynamic(
+  () => import("../components/TransformationOSN"),
+);
+const GoldenTicketShowcase = dynamic(
+  () => import("../components/goldenTicket"),
+);
+const AsalSekolahSiswaEdumatrix = dynamic(
+  () => import("../components/home/asalSekolahSiswaEdumatrix"),
+);
+const SekolahSiswa = dynamic(() => import("../components/home/sekolahSiswa"));
+const ImpactStatisticsOSN = dynamic(
+  () => import("../components/statisticOSNEdumatrix/statisticOSNEDM"),
+);
+const Promo = dynamic(() => import("../components/promo"));
+const MediaMassa = dynamic(() => import("../components/mediaMassa/mediaMassa"));
 
 const baseUrl = "https://bimbeledumatrix.com";
 const ogImage = `${baseUrl}/images/images-cta.webp`;
@@ -78,15 +95,14 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="overflow-hidden">
+    <main className="overflow-hidden">
       <Hero />
       <JumlahSiswa />
       <ListSiswa />
       <Program />
       <YouTubeShortEmbed />
       <PaketBelajarOSN />
-      <SliderMobile />
-      <SliderDescktop />
+      <LazySliders />
       <TingkatPendidikan />
       <Pilihan />
       <MengapaHarusEdumatrix />
@@ -104,7 +120,6 @@ export default function Home() {
       <Promo />
       <Contact />
       <MediaMassa />
-      {/* <FomoTicker /> */}
-    </div>
+    </main>
   );
 }

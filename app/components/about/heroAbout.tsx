@@ -7,14 +7,12 @@ const HeroAbout = () => {
         <div className="flex flex-col lg:flex-row gap-0">
           <div className="lg:w-[35%] mt-[50px] flex flex-col justify-center">
             <h1
-              className="text-[64px] font-bold leading-10 font-title mb-6 text-[#faae17]"
-              data-aos="fade-down">
+              className="text-[64px] font-bold leading-10 font-title mb-6 text-[#faae17]">
               About Us
             </h1>
 
             <p
-              className="mb-2 font-desc text-[16px] leading-5 font-bold opacity-90"
-              data-aos="fade-right">
+              className="mb-2 font-desc text-[16px] leading-5 font-bold opacity-90">
               EDUMATRIX Indonesia adalah lembaga bimbingan belajar untuk
               Persiapan Masuk Kedokteran, PTN, dan Kedinasan. Kami menawarkan
               berbagai program unggulan yang dirancang untuk mempersiapkan siswa
@@ -22,8 +20,7 @@ const HeroAbout = () => {
             </p>
             <br />
             <p
-              className="mb-8 font-desc text-[16px] leading-5 font-bold opacity-90"
-              data-aos="fade-up">
+              className="mb-8 font-desc text-[16px] leading-5 font-bold opacity-90">
               Program ini menjadi solusi terbaik untuk siswa agar sukses masuk
               UI, ITB, UGM, IPB, Unpad, dan Perguruan Tinggi Negeri Favorit
               serta Sekolah Tinggi Kedinasan.
@@ -35,8 +32,7 @@ const HeroAbout = () => {
             </p>
           </div>
           <div
-            className="lg:w-1/2 flex justify-center items-center relative"
-            data-aos="fade-left">
+            className="lg:w-1/2 flex justify-center items-center relative">
             <Image
               src="/images/hero-aboutus.webp"
               alt="Lembaga bimbingan belajar unggulan untuk persiapan masuk PTN, Kedokteran, dan Kedinasan dengan pendekatan terbaik"

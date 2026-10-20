@@ -111,7 +111,7 @@ export default function FooterClient({ contacts }: Props) {
             className="w-full h-full rounded-lg cursor-pointer object-cover"
             loading="lazy"
           />
-          <span className="mt-2 text-xs font-desc text-white/40 tracking-wide">
+          <span className="mt-2 text-xs font-desc text-white/80 tracking-wide">
             CS Aktif: {activeBannerContact?.nama_cs}
           </span>
         </Link>

@@ -1,14 +1,14 @@
 import { getPengajarDummy } from "@/app/lib/getDummyDataRequest/getPengajarDummy.request";
-import { Pengajar as PengajarType } from "@/app/types/pengajar.type";
-import PengajarClient from "./pengajarClient";
+import type { Pengajar as PengajarType } from "@/app/types/pengajar.type";
+import LazyPengajarClient from "./LazyPengajarClient";
 
 export default async function Pengajar() {
-  let pengajarData: PengajarType[] = [];
-
   const result = await getPengajarDummy();
-  pengajarData = Array.isArray(result.data) ? result.data : [];
 
-  // Setelah try/catch selesai → aman return JSX
+  const pengajarData: PengajarType[] = Array.isArray(result.data)
+    ? result.data
+    : [];
+
   if (pengajarData.length === 0) {
     return (
       <div className="flex justify-center bg-gray-50 py-10">
@@ -17,5 +17,5 @@ export default async function Pengajar() {
     );
   }
 
-  return <PengajarClient pengajarData={pengajarData} />;
+  return <LazyPengajarClient pengajarData={pengajarData} />;
 }

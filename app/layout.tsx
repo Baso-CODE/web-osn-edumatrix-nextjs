@@ -1,33 +1,15 @@
-import type { Metadata } from "next";
-import {
-  Geist,
-  Geist_Mono,
-  Honk,
-  Oswald,
-  Poppins,
-  Roboto,
-} from "next/font/google";
-import localFont from "next/font/local";
-
 import { GoogleAnalytics } from "@next/third-parties/google";
+import type { Metadata } from "next";
+import { Oswald, Poppins, Roboto } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-
-// Font Google
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
   weight: ["400", "600", "700"],
   display: "swap",
+  preload: false,
 });
 
 const roboto = Roboto({
@@ -35,6 +17,7 @@ const roboto = Roboto({
   subsets: ["latin"],
   weight: ["400", "600", "700"],
   display: "swap",
+  preload: true,
 });
 
 const oswald = Oswald({
@@ -42,20 +25,14 @@ const oswald = Oswald({
   subsets: ["latin"],
   weight: ["400", "600", "700"],
   display: "swap",
+  preload: true,
 });
 
-const honk = Honk({
-  variable: "--font-honk",
-  subsets: ["latin"],
-  weight: ["400"],
-  display: "swap",
-});
-
-// Font lokal
 const superPencil = localFont({
   src: "./assets/font/Super-Pencil.ttf",
   variable: "--font-super-pencil",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -107,7 +84,7 @@ export default function RootLayout({
     <html lang="id" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} ${poppins.variable} ${roboto.variable} ${oswald.variable} ${honk.variable} ${superPencil.variable} antialiased`}>
+        className={`${poppins.variable} ${roboto.variable} ${oswald.variable} ${superPencil.variable} antialiased`}>
         {children}
         <GoogleAnalytics gaId="G-70MQQHELFM" />
       </body>

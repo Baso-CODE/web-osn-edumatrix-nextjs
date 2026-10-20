@@ -54,7 +54,7 @@ export default function SliderMobile() {
     {
       src: "/images/carousel/carousel-OSN_MOB.webp",
       alt: "Bimbingan belajar OSN terbaik untuk membantu anak Anda meraih prestasi dalam Olimpiade Sains Nasional.",
-      width: 4015,
+      width: 4014,
       height: 2101,
     },
     {
@@ -110,8 +110,9 @@ export default function SliderMobile() {
                   alt={item.alt}
                   width={item.width}
                   height={item.height}
-                  className="w-full h-full rounded-lg object-fill"
-                  priority={idx === 0}
+                  sizes="(max-width: 767px) 100vw, 1px"
+                  loading="lazy"
+                  className="h-auto w-full rounded-lg object-fill"
                 />
               </Link>
             );

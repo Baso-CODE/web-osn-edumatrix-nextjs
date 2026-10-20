@@ -71,8 +71,8 @@ const PaketBelajarOSN = () => {
 
                 md:text-4xl
               ">
-              Paket Bimbingan Hingga{" "}
-              <span className="text-[#FAAE17]">Jadi Juara</span>
+              Paket Bimbingan Hingga
+              <span className="text-[#8A5700]">Jadi Juara</span>
             </h2>
 
             <p

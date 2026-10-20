@@ -1,0 +1,26 @@
+
+# Edumatrix Indonesia
+
+> Edumatrix Indonesia menyediakan layanan bimbel OSN dan les privat olimpiade untuk siswa SD, SMP, dan SMA.
+
+Website: https://bimbeledumatrix.com/
+
+## Program Belajar
+
+- [Program Belajar OSN](https://bimbeledumatrix.com/program): Informasi program persiapan Olimpiade Sains Nasional.
+- [Tentang Edumatrix](https://bimbeledumatrix.com/about): Informasi tentang Edumatrix Indonesia.
+- [Kontak Edumatrix](https://bimbeledumatrix.com/contact): Informasi konsultasi dan pendaftaran.
+
+## Bidang Pembelajaran
+
+- Olimpiade Matematika
+- Olimpiade IPA
+- Olimpiade Fisika
+- Olimpiade Kimia
+- Olimpiade Biologi
+- Olimpiade Informatika
+
+## Informasi Teknis
+
+- Sitemap: https://bimbeledumatrix.com/sitemap.xml
+- Robots: https://bimbeledumatrix.com/robots.txt

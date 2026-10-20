@@ -70,7 +70,7 @@ export default function SuccessStoryGrid() {
         {/* HEADER */}
         <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-12">
           <h2 className="font-title text-3xl font-extrabold text-white sm:text-4xl">
-            Kisah Sukses <span className="text-[#FAAE17]">Alumni Kami</span>
+            Kisah Sukses <span className="text-[#8A5700]">Alumni Kami</span>
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl font-desc text-base leading-7 text-white/85 sm:text-lg">

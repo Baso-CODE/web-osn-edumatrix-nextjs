@@ -1,3 +1,5 @@
+import YouTubeLitePlayer from "./youTubeLitePlayer";
+
 const YouTubeShortEmbed = () => {
   const videoId = "Pi0jI_mvQRw";
 
@@ -270,17 +272,7 @@ const YouTubeShortEmbed = () => {
 
                   shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]
                 ">
-                <div className="relative w-full pt-[177.77%]">
-                  <iframe
-                    className="absolute inset-0 h-full w-full"
-                    src={embedUrl}
-                    title={videoTitle}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                  />
-                </div>
+                <YouTubeLitePlayer videoId={videoId} title={videoTitle} />
               </div>
             </div>
           </div>

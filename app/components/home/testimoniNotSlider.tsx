@@ -71,7 +71,7 @@ export default function TestimoniGrid() {
         <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-12">
           <h2 className="font-title text-3xl font-extrabold text-white sm:text-4xl">
             Bukti Nyata,{" "}
-            <span className="text-[#FAAE17]">Bukan Sekadar Janji</span>
+            <span className="text-[#8A5700]">Bukan Sekadar Janji</span>
           </h2>
 
           <p className="mx-auto mt-4 max-w-3xl font-desc text-base leading-7 text-white/85 sm:text-lg">

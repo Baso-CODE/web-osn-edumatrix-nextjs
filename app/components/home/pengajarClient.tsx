@@ -77,7 +77,7 @@ export default function PengajarClient({
 
           <h2 className="font-title text-3xl font-extrabold text-[#133B79] lg:text-5xl">
             Our Professional{" "}
-            <span className="text-[#FAAE17]">Master Teacher</span>
+            <span className="text-[#8A5700]">Master Teacher</span>
           </h2>
         </div>
 

@@ -37,7 +37,7 @@ export default function ContactCsDoubleList({ contacts }: Props) {
           href={contact.link_cta}
           onClick={(e) => handleClick(e, contact.link_cta)}
           className="block">
-          <div className="bg-[#F68507] text-white py-3 font-desc font-bold md:text-[25px] text-[20px] px-4 rounded-md text-center hover:bg-orange-600 transition-colors duration-200 cursor-pointer">
+          <div className="bg-[#F68507] text-[#102A43] py-3 font-desc font-bold md:text-[25px] text-[20px] px-4 rounded-md text-center hover:bg-[#F6A72C] transition-colors duration-200 cursor-pointer">
             {contact.nomor_hp} ({contact.nama_cs})
           </div>
         </a>

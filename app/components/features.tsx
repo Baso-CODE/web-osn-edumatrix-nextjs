@@ -5,7 +5,7 @@ const Features = () => {
   return (
     <div className=" md:pt-[68px] md:pb-[68px] pt-7 pb-7 mx-auto px-2 max-w-310 ">
       <div className=" mt-8 grid grid-cols-1 xl:grid-cols-2 items-center gap-12 w-full mx-auto">
-        <div data-aos="fade-right">
+        <div>
           <Image
             src={"/images/pengalaman-belajar-premium.webp"}
             alt="Ilustrasi fitur bimbingan belajar premium, menawarkan kursus online dan offline dengan pendekatan pembelajaran interaktif dan dukungan pengajaran profesional."
@@ -18,7 +18,7 @@ const Features = () => {
         {/* text content */}
         <div>
           {/* subheading */}
-          <div className=" flex items-center space-x-4" data-aos="fade-down">
+          <div className=" flex items-center space-x-4">
             <div className=" w-12 h-12 bg-[#F68507] rounded-full flex items-center justify-center flex-col">
               <FaBriefcase className=" h-6 w-6 text-white" />
             </div>
@@ -28,12 +28,11 @@ const Features = () => {
           </div>
           {/* main heading */}
           <h3
-            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-title mt-8 font-bold md:leading-8 lg:leading-12 xl:leading-12 text-[#00317e]"
-            data-aos="fade-left">
+            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-title mt-8 font-bold md:leading-8 lg:leading-12 xl:leading-12 text-[#00317e]">
             Belajar Jadi Lebih Mudah, Baik Online Maupun Tatap Muka
           </h3>
 
-          <div className="mt-8 mb-6" data-aos="fade-up">
+          <div className="mt-8 mb-6">
             <h2 className="text-lg md:text-2xl text-[#374151]  font-semibold font-title">
               Kelebihan Cara Belajar di Edumatrix
             </h2>
@@ -48,7 +47,7 @@ const Features = () => {
             </p>
           </div>
 
-          <div className="mt-8 mb-6" data-aos="fade-right">
+          <div className="mt-8 mb-6">
             <h2 className="text-lg md:text-2xl text-[#374151]  font-semibold font-title">
               Pengajar Berpengalaman dan Siap Bantu Kamu Sukses
             </h2>
