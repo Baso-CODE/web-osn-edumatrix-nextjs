@@ -24,7 +24,9 @@ import SliderMobile from "@/app/components/slider/sliderMobile";
 import ImpactStatisticsOSN from "@/app/components/statisticOSNEdumatrix/statisticOSNEDM";
 import TransformationOSN from "@/app/components/TransformationOSN";
 import YouTubeShortEmbed from "@/app/components/YouTubeShortEmbed";
+import { getValidKelurahan } from "@/app/lib/validateWilayah";
 import { formatSlugToTitle } from "@/app/utils/formatSlugName";
+import { notFound } from "next/navigation";
 
 const baseUrl = "https://bimbeledumatrix.com";
 
@@ -40,13 +42,18 @@ export async function generateMetadata({
 }) {
   const { kotaSlug, kabupatenSlug, kecamatanSlug, kelurahanSlug } =
     await params;
+  if (
+    !getValidKelurahan(kotaSlug, kabupatenSlug, kecamatanSlug, kelurahanSlug)
+  ) {
+    notFound();
+  }
 
   const kotaName = formatSlugToTitle(kotaSlug);
   const kabupatenName = formatSlugToTitle(kabupatenSlug);
   const kecamatanName = formatSlugToTitle(kecamatanSlug);
   const kelurahanName = formatSlugToTitle(kelurahanSlug);
 
-  const canonicalUrl = `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupatenSlug}/${kecamatanSlug}/${kelurahanSlug}/`;
+  const canonicalUrl = `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupatenSlug}/${kecamatanSlug}/${kelurahanSlug}`;
 
   const imageUrl = `${baseUrl}/images/osn-thumbnail.webp`;
 
@@ -147,6 +154,11 @@ export default async function KelurahanPage(props: {
 }) {
   const { kotaSlug, kabupatenSlug, kecamatanSlug, kelurahanSlug } =
     await props.params;
+  if (
+    !getValidKelurahan(kotaSlug, kabupatenSlug, kecamatanSlug, kelurahanSlug)
+  ) {
+    notFound();
+  }
 
   const kotaName = formatSlugToTitle(kotaSlug);
   const kabupatenName = formatSlugToTitle(kabupatenSlug);
@@ -155,7 +167,6 @@ export default async function KelurahanPage(props: {
 
   const canonicalUrl = `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupatenSlug}/${kecamatanSlug}/${kelurahanSlug}`;
 
-  // ========== JSON-LD =============
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -166,14 +177,17 @@ export default async function KelurahanPage(props: {
           {
             "@type": "ListItem",
             position: 1,
-            item: { "@id": baseUrl, name: "Home" },
+            item: {
+              "@id": baseUrl,
+              name: "Home",
+            },
           },
           {
             "@type": "ListItem",
             position: 2,
             item: {
-              "@id": `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-terbaik`,
-              name: "Bimbel & Les Privat Olimpiade",
+              "@id": `${baseUrl}/program`,
+              name: "Program Bimbel Edumatrix",
             },
           },
           {
@@ -210,7 +224,6 @@ export default async function KelurahanPage(props: {
           },
         ],
       },
-
       {
         "@type": "EducationalOrganization",
         "@id": `${canonicalUrl}#organization`,
@@ -257,7 +270,6 @@ guru privat olimpiade,
 edumatrix indonesia
 `,
       },
-
       {
         "@type": "WebPage",
         "@id": `${canonicalUrl}#webpage`,
@@ -265,9 +277,10 @@ edumatrix indonesia
         name: `Les Privat Olimpiade ${kelurahanName}`,
         description: `Les Privat & Bimbel Olimpiade terbaik di ${kelurahanName}.`,
         inLanguage: "id-ID",
-        isPartOf: { "@id": baseUrl },
+        isPartOf: {
+          "@id": baseUrl,
+        },
       },
-
       {
         "@type": "FAQPage",
         "@id": `${canonicalUrl}#faq`,
@@ -285,7 +298,7 @@ edumatrix indonesia
             name: `Berapa biaya les privat Olimpiade di ${kelurahanName}?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text: `Biaya disesuaikan jenjang & paket belajar. Silakan hubungi CS.`,
+              text: "Biaya disesuaikan jenjang & paket belajar. Silakan hubungi CS.",
             },
           },
         ],

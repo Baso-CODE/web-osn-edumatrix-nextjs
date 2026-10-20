@@ -25,42 +25,49 @@ import ImpactStatisticsOSN from "../components/statisticOSNEdumatrix/statisticOS
 import TransformationOSN from "../components/TransformationOSN";
 import YouTubeShortEmbed from "../components/YouTubeShortEmbed";
 
-const ogImage = "https://bimbeledumatrix.com/images/images-cta.webp";
-const canonicalUrl = "https://bimbeledumatrix.com/";
-const pageTitle = "📚 Les Privat Olimpiade • OSN IMO ISO Unggulan | Edumatrix";
+const baseUrl = "https://bimbeledumatrix.com";
+const ogImage = `${baseUrl}/images/images-cta.webp`;
+
+const pageTitle = "Bimbel OSN & Les Privat Olimpiade SD–SMA | Edumatrix";
+
 const pageDescription =
-  "Kursus Les Privat Olimpiade Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami...";
-const pageKeywords =
-  "bimbel OSN, les privat OSN, Olimpiade Sains Nasional, IMO, JISMO, KSN, bimbingan belajar OSN SD, OSN SMP, OSN SMA, persiapan olimpiade, guru olimpiade, materi olimpiade, Edumatrix Indonesia";
+  "Bimbel OSN dan les privat olimpiade SD, SMP, SMA online & offline. Persiapan OSN Matematika, IPA, Fisika, Kimia dan Informatika bersama Edumatrix.";
 
 export const metadata: Metadata = {
   title: pageTitle,
-
   description: pageDescription,
-
-  keywords: pageKeywords,
-
+  keywords: [
+    "bimbel OSN",
+    "les privat olimpiade",
+    "bimbel olimpiade",
+    "les OSN",
+    "bimbel OSN SD",
+    "bimbel OSN SMP",
+    "bimbel OSN SMA",
+    "persiapan OSN",
+    "olimpiade sains nasional",
+    "bimbel olimpiade online",
+    "Edumatrix Indonesia",
+  ],
   alternates: {
-    canonical: canonicalUrl,
+    canonical: `${baseUrl}/`,
   },
-
   openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: `${baseUrl}/`,
+    siteName: "Edumatrix Indonesia",
     title: pageTitle,
     description: pageDescription,
-    url: canonicalUrl,
-    siteName: pageTitle,
     images: [
       {
         url: ogImage,
         width: 1200,
         height: 630,
-        alt: pageTitle,
+        alt: "Bimbel OSN dan Les Privat Olimpiade Edumatrix Indonesia",
       },
     ],
-    locale: "id_ID",
-    type: "website",
   },
-
   twitter: {
     card: "summary_large_image",
     title: pageTitle,
@@ -68,6 +75,7 @@ export const metadata: Metadata = {
     images: [ogImage],
   },
 };
+
 export default function Home() {
   return (
     <div className="overflow-hidden">
