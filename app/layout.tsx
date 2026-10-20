@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     url: "https://bimbeledumatrix.com",
-    siteName: "Bimbel Alfa Privat",
+    siteName: "Edumatrix Indonesia",
     title: "Les Privat Olimpiade • OSN IMO ISO Unggulan | Edumatrix",
     description:
       "Les Privat Olimpiade OSN untuk SD–SMA. Dibimbing guru berpengalaman & peraih prestasi nasional. Belajar terarah, progres terpantau. Konsultasi gratis sekarang.",
@@ -79,14 +79,14 @@ export const metadata: Metadata = {
         url: "https://bimbeledumatrix.com/images/images-cta.webp",
         width: 1200,
         height: 630,
-        alt: "Les Privat Alfa Privat",
+        alt: "Les Privat Olimpiade OSN Edumatrix Indonesia",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    site: "@alfaprivat",
+    site: "@bimbeledumatrix",
     title: "Les Privat Olimpiade • OSN IMO ISO Unggulan | Edumatrix",
     description:
       "Les Privat Olimpiade OSN untuk SD–SMA. Dibimbing guru berpengalaman & peraih prestasi nasional. Belajar terarah, progres terpantau. Konsultasi gratis sekarang.",

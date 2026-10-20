@@ -11,6 +11,7 @@ import ListSiswa from "@/app/components/home/listSiswa";
 import MengapaHarusEdumatrix from "@/app/components/home/mengapaHarusEdumatrix";
 import PaketBelajarOSN from "@/app/components/home/paketBelajarOSN";
 import Pengajar from "@/app/components/home/pengajar";
+
 import Pilihan from "@/app/components/home/pilihan";
 import Program from "@/app/components/home/programBelajar";
 import SekolahSiswa from "@/app/components/home/sekolahSiswa";
@@ -27,6 +28,7 @@ import TransformationOSN from "@/app/components/TransformationOSN";
 import YouTubeShortEmbed from "@/app/components/YouTubeShortEmbed";
 import { getKotaDummyBySlug } from "@/app/lib/getDummyDataRequest/getImageKotaDummy.data";
 import { formatSlugToTitle } from "@/app/utils/formatSlugName";
+import { notFound } from "next/navigation";
 
 export async function generateMetadata({
   params,
@@ -40,6 +42,9 @@ export async function generateMetadata({
   const baseUrl = "https://bimbeledumatrix.com";
   const canonicalUrl = `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}`;
   const kotaData = getKotaDummyBySlug(kotaSlug);
+  if (!kotaData) {
+    notFound();
+  }
 
   const imageUrl = kotaData?.foto_kota
     ? `https://bimbeledumatrix.com/${kotaData.foto_kota}`
@@ -127,6 +132,7 @@ export default async function KotaPage(props: {
   const { kotaSlug } = await props.params;
 
   const kotaData = getKotaDummyBySlug(kotaSlug);
+  if (!kotaData) notFound();
 
   const imageUrl = kotaData?.foto_kota
     ? `https://bimbeledumatrix.com/${kotaData.foto_kota}`
@@ -147,14 +153,17 @@ export default async function KotaPage(props: {
           {
             "@type": "ListItem",
             position: 1,
-            item: { "@id": `${baseUrl}`, name: "Home" },
+            item: {
+              "@id": baseUrl,
+              name: "Home",
+            },
           },
           {
             "@type": "ListItem",
             position: 2,
             item: {
-              "@id": `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-terbaik`,
-              name: "Bimbel & Les Privat Olimpiade",
+              "@id": `${baseUrl}/program`,
+              name: "Program Bimbel Edumatrix",
             },
           },
           {

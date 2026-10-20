@@ -25,8 +25,23 @@ import SliderMobile from "@/app/components/slider/sliderMobile";
 import ImpactStatisticsOSN from "@/app/components/statisticOSNEdumatrix/statisticOSNEDM";
 import TransformationOSN from "@/app/components/TransformationOSN";
 import YouTubeShortEmbed from "@/app/components/YouTubeShortEmbed";
+import { getKabupatenDummyByKotaSlug } from "@/app/lib/getDummyDataRequest/getKabupatenDummy.request";
 
 import { formatSlugToTitle } from "@/app/utils/formatSlugName";
+import { notFound } from "next/navigation";
+
+function validateKabupaten(kotaSlug: string, kabupatenSlug: string) {
+  const kabupatenList = getKabupatenDummyByKotaSlug(kotaSlug);
+  const kabupaten = kabupatenList.find((item) => {
+    return (
+      item.slug === kabupatenSlug ||
+      encodeURIComponent(item.slug) === kabupatenSlug
+    );
+  });
+
+  if (!kabupaten) notFound();
+  return kabupaten;
+}
 
 export async function generateMetadata({
   params,
@@ -34,6 +49,8 @@ export async function generateMetadata({
   params: Promise<{ kotaSlug: string; kabupatenSlug: string }>;
 }) {
   const { kotaSlug, kabupatenSlug } = await params;
+
+  validateKabupaten(kotaSlug, kabupatenSlug);
 
   const kotaName = formatSlugToTitle(kotaSlug);
   const kabupatenName = formatSlugToTitle(kabupatenSlug);
@@ -135,6 +152,8 @@ export default async function KabupatenPage({
 }) {
   const { kotaSlug, kabupatenSlug } = await params;
 
+  validateKabupaten(kotaSlug, kabupatenSlug);
+
   const kotaName = formatSlugToTitle(kotaSlug);
   const kabupatenName = formatSlugToTitle(kabupatenSlug);
 
@@ -151,14 +170,17 @@ export default async function KabupatenPage({
           {
             "@type": "ListItem",
             position: 1,
-            item: { "@id": baseUrl, name: "Home" },
+            item: {
+              "@id": baseUrl,
+              name: "Home",
+            },
           },
           {
             "@type": "ListItem",
             position: 2,
             item: {
-              "@id": `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-terbaik`,
-              name: "Bimbel & Les Privat Olimpiade",
+              "@id": `${baseUrl}/program`,
+              name: "Program Bimbel Edumatrix",
             },
           },
           {
@@ -179,7 +201,6 @@ export default async function KabupatenPage({
           },
         ],
       },
-
       {
         "@type": "EducationalOrganization",
         "@id": `${canonicalUrl}#organization`,
@@ -226,7 +247,6 @@ guru privat olimpiade,
 edumatrix indonesia
 `,
       },
-
       {
         "@type": "WebPage",
         "@id": `${canonicalUrl}#webpage`,
@@ -234,7 +254,6 @@ edumatrix indonesia
         name: `Les Privat Olimpiade ${kabupatenName}`,
         description: `Les Privat & Bimbel Olimpiade terbaik di ${kabupatenName}.`,
       },
-
       {
         "@type": "FAQPage",
         "@id": `${canonicalUrl}#faq`,

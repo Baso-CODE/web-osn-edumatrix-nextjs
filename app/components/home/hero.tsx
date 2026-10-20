@@ -8,15 +8,12 @@ export default function Hero() {
       <div className="mt-10 max-w-310 px-4 py-24 text-white lg:min-h-[78vh] lg:px-0 xl:min-h-[100vh]">
         <div className="flex flex-col gap-14 lg:flex-row lg:items-center">
           <div className="lg:w-1/2">
-            <h1 className="font-title text-[34px] font-bold uppercase leading-9 sm:text-[40px] sm:leading-10">
-              Butuh persiapan lebih
+            <h1 className="mb-6 font-title text-[34px] font-bold uppercase leading-9 sm:text-[40px] sm:leading-10">
+              <span className="block text-white">Bimbel OSN & Les Privat</span>
+              <span className="block text-[#faae17]">
+                Olimpiade SD, SMP, SMA
+              </span>
             </h1>
-
-            <h2
-              aria-hidden="true"
-              className="mb-6 font-title text-[34px] font-bold uppercase text-[#faae17] sm:text-[40px]">
-              untuk OSN
-            </h2>
 
             {/* BADGES AREA */}
             <div className="mb-8 flex flex-col gap-3">
@@ -169,13 +166,13 @@ export default function Hero() {
 
           <div className="flex items-center justify-center lg:w-1/2">
             <Image
-              loading="eager"
               src="/images/image-preview-landing-page.webp"
-              alt="Bimbingan belajar les privat untuk persiapan OSN dan peningkatan prestasi akademik siswa SD SMP SMA"
+              alt="Bimbel OSN dan les privat olimpiade Edumatrix untuk siswa SD SMP SMA"
               width={1200}
               height={1200}
               priority
               fetchPriority="high"
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="h-auto w-full object-contain"
             />
           </div>
