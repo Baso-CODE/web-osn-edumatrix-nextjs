@@ -1,3 +1,5 @@
+import { articleRehypePlugins } from "@/app/lib/articleSanitize";
+import { serializeJsonLd } from "@/app/lib/serializeJsonLd";
 import Breadcrumb from "@/app/components/blog/breadcrumb";
 import { getArticleWithQuillBySlugRequest } from "@/app/request/article/getArticleWithQuillRequest";
 import { formatDate } from "@/app/utils/formatDate";
@@ -5,7 +7,6 @@ import { imageUrlClient } from "@/app/utils/imageUrlClient";
 import { Metadata } from "next";
 import Image from "next/image";
 import Markdown from "react-markdown";
-import rehypeRaw from "rehype-raw";
 
 interface DetailBlogProps {
   params: Promise<{ slug: string }>;
@@ -97,8 +98,8 @@ export default async function DetailBlogArticleWithQuill({
   return (
     <article className="bg-[#F9FAFB] flex flex-col items-center min-h-screen ">
       <script
-        type="application/ld-json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       <div className="max-w-310 w-full my-10 px-4">
@@ -155,7 +156,7 @@ export default async function DetailBlogArticleWithQuill({
         {/* Isi Utama Artikel (Rich Text Editor Parser) */}
         <section className="prose max-w-none text-justify text-[#6B7280]">
           <Markdown
-            rehypePlugins={[rehypeRaw]} // Mengizinkan tag HTML murni dari Quill Editor dipetakan dengan aman
+            rehypePlugins={articleRehypePlugins}
             components={{
               h2: ({ children }) => (
                 <h2 className="text-xl md:text-2xl font-bold font-title_blog text-gray-800 mt-10 mb-4 pb-2 border-b border-gray-200">
@@ -204,7 +205,12 @@ export default async function DetailBlogArticleWithQuill({
               strong: ({ children }) => (
                 <strong className="font-bold text-gray-900">{children}</strong>
               ),
+              // Iframe yang sumbernya ditolak sanitizer tidak ditampilkan.
+              iframe: ({ node, ...props }) =>
+                node && props.src ? <iframe {...props} /> : null,
               img: ({ src, alt }) => (
+                // Gambar artikel bisa dari host mana pun, jadi next/image tidak dipakai.
+                // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={src}
                   alt={alt || "Gambar pendukung artikel Edumatrix"}

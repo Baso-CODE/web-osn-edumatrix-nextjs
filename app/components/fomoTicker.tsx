@@ -15,6 +15,68 @@ interface NotificationData {
   time: string;
 }
 
+// Data tiruan dinamis untuk efek FOMO
+const generateRandomNotification = (namaWilayah: string): NotificationData => {
+  const subjects = [
+    "OSN Matematika",
+    "OSN Fisika",
+    "OSN Biologi",
+    "OSN Kimia",
+    "Olimpiade IPA",
+    "JISMO",
+  ];
+  const levels = ["SD", "SMP", "SMA"];
+  const times = [
+    "Baru saja",
+    "15 menit lalu",
+    "1 jam lalu",
+    "2 jam lalu",
+    "Hari ini",
+  ];
+
+  const randomSubject = subjects[Math.floor(Math.random() * subjects.length)];
+  const randomLevel = levels[Math.floor(Math.random() * levels.length)];
+  const randomTime = times[Math.floor(Math.random() * times.length)];
+
+  const isRegistration = Math.random() > 0.3;
+
+  if (isRegistration) {
+    return {
+      type: "registration",
+      title: "Pendaftaran Baru 🔥",
+      message: `Siswa ${randomLevel} dari wilayah ${namaWilayah} baru saja mendaftar Les Privat ${randomSubject}.`,
+      time: randomTime,
+    };
+  } else {
+    const sisaKuota = Math.floor(Math.random() * 3) + 1;
+    return {
+      type: "alert",
+      title: "Peringatan Kuota ⚠️",
+      message: `Sisa kuota tutor untuk wilayah ${namaWilayah} bulan ini hanya tersisa ${sisaKuota} slot!`,
+      time: "Saat ini",
+    };
+  }
+};
+
+// 2. Fungsi untuk Memutar Suara Notifikasi
+const playNotificationSound = () => {
+  try {
+    // Simpan file audio pendek (mp3/wav) di dalam folder: public/sounds/notification.mp3
+    const audio = new Audio("/sounds/notification.mp3");
+    audio.volume = 0.4; // Atur volume (0.0 sampai 1.0) agar tidak terlalu mengagetkan user
+
+    audio.play().catch((error) => {
+      // Menangkap error jika Autoplay diblokir browser karena user belum berinteraksi
+      console.warn(
+        "Audio autoplay ditangguhkan oleh browser sampai user melakukan interaksi.",
+        error.message,
+      );
+    });
+  } catch (err) {
+    console.error("Gagal memuat sistem audio:", err);
+  }
+};
+
 export default function FomoTicker({
   namaWilayah = "sekitar Anda",
 }: FomoTickerProps) {
@@ -24,78 +86,18 @@ export default function FomoTicker({
   );
   const [isClosedByUser, setIsClosedByUser] = useState(false);
 
-  // Data tiruan dinamis untuk efek FOMO
-  const generateRandomNotification = (): NotificationData => {
-    const subjects = [
-      "OSN Matematika",
-      "OSN Fisika",
-      "OSN Biologi",
-      "OSN Kimia",
-      "Olimpiade IPA",
-      "JISMO",
-    ];
-    const levels = ["SD", "SMP", "SMA"];
-    const times = [
-      "Baru saja",
-      "15 menit lalu",
-      "1 jam lalu",
-      "2 jam lalu",
-      "Hari ini",
-    ];
-
-    const randomSubject = subjects[Math.floor(Math.random() * subjects.length)];
-    const randomLevel = levels[Math.floor(Math.random() * levels.length)];
-    const randomTime = times[Math.floor(Math.random() * times.length)];
-
-    const isRegistration = Math.random() > 0.3;
-
-    if (isRegistration) {
-      return {
-        type: "registration",
-        title: "Pendaftaran Baru 🔥",
-        message: `Siswa ${randomLevel} dari wilayah ${namaWilayah} baru saja mendaftar Les Privat ${randomSubject}.`,
-        time: randomTime,
-      };
-    } else {
-      const sisaKuota = Math.floor(Math.random() * 3) + 1;
-      return {
-        type: "alert",
-        title: "Peringatan Kuota ⚠️",
-        message: `Sisa kuota tutor untuk wilayah ${namaWilayah} bulan ini hanya tersisa ${sisaKuota} slot!`,
-        time: "Saat ini",
-      };
-    }
-  };
-
-  // 2. Fungsi untuk Memutar Suara Notifikasi
-  const playNotificationSound = () => {
-    try {
-      // Simpan file audio pendek (mp3/wav) di dalam folder: public/sounds/notification.mp3
-      const audio = new Audio("/sounds/notification.mp3");
-      audio.volume = 0.4; // Atur volume (0.0 sampai 1.0) agar tidak terlalu mengagetkan user
-
-      audio.play().catch((error) => {
-        // Menangkap error jika Autoplay diblokir browser karena user belum berinteraksi
-        console.warn(
-          "Audio autoplay ditangguhkan oleh browser sampai user melakukan interaksi.",
-          error.message,
-        );
-      });
-    } catch (err) {
-      console.error("Gagal memuat sistem audio:", err);
-    }
-  };
-
   useEffect(() => {
     if (isClosedByUser) return;
 
+    let hideTimeout: ReturnType<typeof setTimeout> | undefined;
+
     const runTickerCycle = () => {
-      setNotification(generateRandomNotification());
+      setNotification(generateRandomNotification(namaWilayah));
       setIsVisible(true);
       playNotificationSound(); // 👈 Pemicu suara saat notifikasi muncul
 
       // Sembunyikan setelah 5 detik
-      setTimeout(() => {
+      hideTimeout = setTimeout(() => {
         setIsVisible(false);
       }, 5000);
     };
@@ -105,6 +107,7 @@ export default function FomoTicker({
 
     return () => {
       clearTimeout(initialTimeout);
+      clearTimeout(hideTimeout);
       clearInterval(interval);
     };
   }, [namaWilayah, isClosedByUser]);

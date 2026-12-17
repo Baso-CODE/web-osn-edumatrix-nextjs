@@ -1,7 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const DOMAIN = process.env.AUDIT_DOMAIN || "http://localhost:3000";
-const SITE = "https://bimbeledumatrix.com";
 const PREFIX = "/bimbel-osn-imo-jismo-iso-ksn-di-kota/";
 const START = Number(process.env.AUDIT_START ?? 0);
 const LIMIT = Number(process.env.AUDIT_LIMIT ?? 100);

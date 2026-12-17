@@ -39,11 +39,13 @@ export default async function AllContactCS() {
           <div className="flex flex-col gap-4 max-w-md mx-auto lg:mx-0">
             {finalContacts.map((contact) => (
               <Link
+                prefetch={false}
                 key={contact.id}
                 href={contact.link_cta}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block">
+                className="block"
+              >
                 <div className="bg-[#F68507] text-white py-3 font-desc font-bold md:text-[25px] text-[20px] px-4 rounded-md text-center hover:bg-orange-600 transition-colors duration-200">
                   {contact.nomor_hp} ({contact.nama_cs})
                 </div>

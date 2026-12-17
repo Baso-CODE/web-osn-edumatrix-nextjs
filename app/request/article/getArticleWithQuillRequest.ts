@@ -15,7 +15,7 @@ export interface ArticleDetailData {
 
 export interface ArticleQuillDetailResponse {
   data: ArticleDetailData;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 export async function getArticleWithQuillBySlugRequest({

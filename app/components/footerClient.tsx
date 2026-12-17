@@ -63,11 +63,13 @@ export default function FooterClient({ contacts }: Props) {
           {doubleCs.map((admin) => (
             <li key={admin.id} className="font-desc">
               <Link
+                prefetch={false}
                 href={admin.link_cta ?? "#"}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => handleDoubleLinkClick(e, admin.link_cta)}
-                className="no-underline font-medium hover:underline">
+                className="no-underline font-medium hover:underline"
+              >
                 <span>{admin.nama_cs}:</span> {admin.nomor_hp}
               </Link>
             </li>
@@ -98,11 +100,13 @@ export default function FooterClient({ contacts }: Props) {
         <h3 className="text-lg font-title font-bold mb-4">Contact us:</h3>
 
         <Link
+          prefetch={false}
           href={activeBannerContact?.link_cta ?? "#"}
           onClick={handleBannerClick}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full flex flex-col items-center group">
+          className="w-full flex flex-col items-center group"
+        >
           <Image
             src="/images/images-cta.webp"
             alt="Hubungi kami sekarang."

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { GetServerSideProps, NextPage } from "next";
+import { NextPage } from "next";
 import { useEffect, useRef, useState } from "react";
 import WhatsAppButton from "./whatsAppButton";
 
@@ -192,11 +192,5 @@ const ExampleContent: React.FC<ExampleContentProps> = ({
     </div>
   </div>
 );
-
-// === SSR Props (contoh, jika ingin fetch data) ===
-export const getServerSideProps: GetServerSideProps = async (context) => {
-  // Bisa fetch data dari API jika perlu
-  return { props: {} };
-};
 
 export default HeroProgram;

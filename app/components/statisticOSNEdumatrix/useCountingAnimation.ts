@@ -15,7 +15,8 @@ export function useCountingAnimation(
   const [isVisible, setIsVisible] = useState<boolean>(false);
 
   useEffect(() => {
-    if (!elementRef.current) return;
+    const element = elementRef.current;
+    if (!element) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -29,19 +30,12 @@ export function useCountingAnimation(
       { threshold: 0.5 }
     );
 
-    observer.observe(elementRef.current);
+    observer.observe(element);
 
     return () => {
-      if (elementRef.current) observer.unobserve(elementRef.current);
+      observer.unobserve(element);
     };
   }, [elementRef]);
-
-  useEffect(() => {
-    if (!isVisible) {
-      setCount(startValue);
-      if (requestRef.current) cancelAnimationFrame(requestRef.current);
-    }
-  }, [isVisible, startValue]);
 
   useEffect(() => {
     if (!isVisible) return;

@@ -89,6 +89,7 @@ export default async function ListKota() {
                 {kotaList.map((kota) => (
                   <li key={kota.slug} className="w-full">
                     <Link
+                      prefetch={false}
                       href={`/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kota.slug}`}
                       className="
                         group
@@ -132,7 +133,8 @@ export default async function ListKota() {
                         focus:outline-none
                         focus:ring-2
                         focus:ring-white/35
-                      ">
+                      "
+                    >
                       {/* TOP SPECULAR */}
                       <span
                         aria-hidden="true"

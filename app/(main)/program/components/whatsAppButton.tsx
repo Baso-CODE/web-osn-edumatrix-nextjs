@@ -10,6 +10,7 @@ const whatsAppButton = ({ buttonText, buttonLink }: whatsappProgram) => {
   return (
     <div>
       <Link
+        prefetch={false}
         href={buttonLink}
         className="group relative inline-flex items-center justify-start overflow-hidden rounded bg-indigo-50 py-3 pl-6 pr-16 font-semibold text-indigo-600 transition-all duration-150 ease-in-out hover:pl-16 hover:pr-6"
       >

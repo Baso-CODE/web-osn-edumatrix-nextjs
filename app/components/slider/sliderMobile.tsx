@@ -90,12 +90,14 @@ export default function SliderMobile() {
           autoPlaySpeed={2600}
           arrows={false}
           ssr
-          beforeChange={(nextSlide) => setActiveIndex(nextSlide)}>
+          beforeChange={(nextSlide) => setActiveIndex(nextSlide)}
+        >
           {items.map((item, idx) => {
             const isActive = idx === activeIndex;
 
             return (
               <Link
+                prefetch={false}
                 key={idx}
                 href={dynamicHref}
                 target="_blank"
@@ -104,7 +106,8 @@ export default function SliderMobile() {
                 aria-hidden={!isActive}
                 aria-label={`Konsultasi OSN via WhatsApp dengan ${activeContact.nama_cs} - Slide ${idx + 1}`}
                 onClick={handleClick}
-                className="block cursor-pointer">
+                className="block cursor-pointer"
+              >
                 <Image
                   src={item.src}
                   alt={item.alt}

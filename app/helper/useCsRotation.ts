@@ -11,26 +11,32 @@ export const useCsRotation = (
   const hasInitialized = useRef(false);
 
   useEffect(() => {
-    setIsMounted(true);
-    if (contacts.length === 0 || hasInitialized.current) return;
-    hasInitialized.current = true;
+    // localStorage hanya ada di browser; baca setelah paint pertama agar
+    // hasil render server dan client tetap sama saat hidrasi.
+    const frame = requestAnimationFrame(() => {
+      setIsMounted(true);
+      if (contacts.length === 0 || hasInitialized.current) return;
+      hasInitialized.current = true;
 
-    const increment = mode === "double" ? 2 : 1;
-    const savedIndex = localStorage.getItem(storageKey);
-    let activeIndex = 0;
+      const increment = mode === "double" ? 2 : 1;
+      const savedIndex = localStorage.getItem(storageKey);
+      let activeIndex = 0;
 
-    if (savedIndex !== null) {
-      const parsed = parseInt(savedIndex, 10);
-      if (!isNaN(parsed) && parsed < contacts.length) {
-        activeIndex = parsed;
+      if (savedIndex !== null) {
+        const parsed = parseInt(savedIndex, 10);
+        if (!isNaN(parsed) && parsed < contacts.length) {
+          activeIndex = parsed;
+        }
       }
-    }
 
-    setCurrentIndex(activeIndex);
+      setCurrentIndex(activeIndex);
 
-    // Set index berikutnya untuk refresh berikutnya
-    const nextForRefresh = (activeIndex + increment) % contacts.length;
-    localStorage.setItem(storageKey, nextForRefresh.toString());
+      // Set index berikutnya untuk refresh berikutnya
+      const nextForRefresh = (activeIndex + increment) % contacts.length;
+      localStorage.setItem(storageKey, nextForRefresh.toString());
+    });
+
+    return () => cancelAnimationFrame(frame);
   }, [contacts, mode, storageKey]);
 
   const rotateCs = () => {
