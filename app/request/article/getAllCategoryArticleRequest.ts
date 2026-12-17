@@ -3,7 +3,7 @@ import { baseUrlClient } from "../../utils/config";
 export interface CategoryData {
   id: string | number;
   name: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 // Interface untuk response API

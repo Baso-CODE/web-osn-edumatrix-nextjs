@@ -152,7 +152,7 @@ const Gallery = () => {
           />
 
           <div className="relative z-10 grid grid-cols-1 gap-3 sm:grid-cols-3 md:gap-4 xl:gap-5">
-            {galleryItems.map((item, index) => (
+            {galleryItems.map((item) => (
               <a
                 key={item.src}
                 href="#"

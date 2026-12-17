@@ -50,11 +50,12 @@ const Nav = () => {
     <div
       className={`fixed top-4 z-10000 w-full transition-opacity duration-500 px-1 ${
         visible ? "opacity-100" : "opacity-0"
-      }`}>
+      }`}
+    >
       <div className={`rounded-full max-w-310 mx-auto ${navBg}`}>
         <div className="flex justify-between items-center h-20 px-3 text-white">
           {/* === LOGO === */}
-          <Link href="/">
+          <Link prefetch={false} href="/">
             <Image
               src="/images/logo.webp"
               alt="Pusat bimbingan belajar dan les privat berkualitas dengan tutor terbaik untuk jenjang pendidikan TK hingga SMA"
@@ -75,13 +76,14 @@ const Nav = () => {
                 (link.to !== "/" && pathname.startsWith(link.to));
 
               return (
-                <Link key={link.id} href={link.to}>
+                <Link prefetch={false} key={link.id} href={link.to}>
                   <p
                     className={`nav_link font-desc font-normal text-[15px] cursor-pointer duration-300 ${
                       isActive
                         ? "text-[#FAAE17] font-bold"
                         : "hover:text-[#FAAE17]"
-                    }`}>
+                    }`}
+                  >
                     {link.label}
                   </p>
                 </Link>

@@ -3,45 +3,44 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "bun --bun next dev",
+    "build": "bun --bun next build",
+    "start": "bun --bun next start",
+    "lint": "bun --bun eslint . --max-warnings=0",
+    "typecheck": "bun --bun next typegen && bun --bun tsc --noEmit",
+    "audit": "bun audit",
+    "audit:production": "bun audit --production"
   },
   "engines": {
+    "bun": "1.4.x",
     "node": ">=20.9.0"
   },
   "dependencies": {
-    "@next/third-parties": "^16.3.0",
-    "@reduxjs/toolkit": "^2.10.1",
-    "aos": "^2.3.4",
-    "classnames": "^2.5.1",
-    "framer-motion": "^12.23.24",
-    "lucide-react": "^0.553.0",
-    "next": "^16.3.0",
-    "next-themes": "^0.4.6",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3",
-    "react-fast-marquee": "^1.6.5",
-    "react-icons": "^5.5.0",
-    "react-markdown": "^10.1.0",
-    "react-multi-carousel": "^2.8.6",
-    "react-parallax-tilt": "^1.7.313",
-    "react-redux": "^9.2.0",
-    "react-spinners": "^0.17.0",
-    "rehype-raw": "^7.0.0",
-    "remark-rehype": "^11.1.2",
-    "swiper": "^12.0.3"
+    "@next/third-parties": "16.5.3",
+    "framer-motion": "12.43.0",
+    "lucide-react": "0.553.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-fast-marquee": "1.6.5",
+    "react-icons": "5.7.0",
+    "react-markdown": "10.1.0",
+    "react-multi-carousel": "2.8.5",
+    "react-parallax-tilt": "1.7.365",
+    "react-spinners": "0.17.1",
+    "rehype-raw": "7.0.0",
+    "rehype-sanitize": "6.0.0",
+    "swiper": "12.2.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/aos": "^3.0.7",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "^16.3.0",
-    "tailwindcss": "^4",
-    "typescript": "^5"
-  }
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "20.19.43",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  },
+  "packageManager": "bun@1.4.5"
 }

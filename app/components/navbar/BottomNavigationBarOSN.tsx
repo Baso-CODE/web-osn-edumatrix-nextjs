@@ -24,6 +24,7 @@ interface BottomNavigationBarOSNProps {
 interface PillPosition {
   x: number;
   width: number;
+  itemWidth: number;
 }
 
 const getBottomNavItems = (navLinks: NavLink[]): BottomNavItem[] => {
@@ -87,6 +88,7 @@ export default function BottomNavigationBarOSN({
   const [pill, setPill] = useState<PillPosition>({
     x: 0,
     width: 0,
+    itemWidth: 1,
   });
 
   const [dragX, setDragX] = useState(0);
@@ -105,55 +107,53 @@ export default function BottomNavigationBarOSN({
 
   const activeIndex = getActiveIndex();
 
-  const updatePill = () => {
-    const container = navContainerRef.current;
-    const activeItem = itemRefs.current[activeIndex];
-
-    if (!container || !activeItem) return;
-
-    const containerRect = container.getBoundingClientRect();
-    const itemRect = activeItem.getBoundingClientRect();
-
-    setPill({
-      x: itemRect.left - containerRect.left,
-      width: itemRect.width,
-    });
-  };
+  const itemCount = bottomNavItems.length;
 
   useLayoutEffect(() => {
-    updatePill();
-
     const container = navContainerRef.current;
 
     if (!container) return;
 
-    const resizeObserver = new ResizeObserver(() => {
-      updatePill();
-    });
+    const updatePill = () => {
+      const activeItem = itemRefs.current[activeIndex];
+
+      if (!activeItem) return;
+
+      const containerRect = container.getBoundingClientRect();
+      const itemRect = activeItem.getBoundingClientRect();
+
+      setPill({
+        x: itemRect.left - containerRect.left,
+        width: itemRect.width,
+        itemWidth: container.clientWidth / itemCount,
+      });
+    };
+
+    updatePill();
+
+    const resizeObserver = new ResizeObserver(updatePill);
 
     resizeObserver.observe(container);
 
     return () => {
       resizeObserver.disconnect();
     };
-  }, [pathname, activeIndex, navLinksData]);
+  }, [pathname, activeIndex, itemCount]);
+
+  // Reset posisi geser saat halaman berganti (disesuaikan saat render).
+  const [previousPathname, setPreviousPathname] = useState(pathname);
+  if (previousPathname !== pathname) {
+    setPreviousPathname(pathname);
+    setDragX(0);
+    setIsDragging(false);
+  }
 
   useEffect(() => {
     currentDragXRef.current = 0;
-
-    setDragX(0);
-    setIsDragging(false);
-
     draggingRef.current = false;
     hasDraggedRef.current = false;
     horizontalGestureRef.current = false;
   }, [pathname]);
-
-  useEffect(() => {
-    bottomNavItems.forEach((item) => {
-      router.prefetch(item.link);
-    });
-  }, [bottomNavItems, router]);
 
   const getItemWidth = () => {
     const container = navContainerRef.current;
@@ -391,8 +391,6 @@ export default function BottomNavigationBarOSN({
     }, 80);
   };
 
-  const itemWidth = getItemWidth();
-
   /*
     Posisi pill dalam bentuk index desimal.
     Contoh:
@@ -400,7 +398,7 @@ export default function BottomNavigationBarOSN({
     setengah Home -> About = 0.5
     About = 1
   */
-  const visualActiveIndex = activeIndex + dragX / Math.max(itemWidth, 1);
+  const visualActiveIndex = activeIndex + dragX / Math.max(pill.itemWidth, 1);
 
   return (
     <nav
@@ -430,7 +428,8 @@ export default function BottomNavigationBarOSN({
           "radial-gradient(circle at 18% -45%, rgba(255,255,255,0.22) 0%, transparent 40%)",
           "linear-gradient(135deg, rgba(0,41,95,0.94) 0%, rgba(0,50,110,0.92) 52%, rgba(0,33,78,0.96) 100%)",
         ].join(", "),
-      }}>
+      }}
+    >
       {/* TOP SPECULAR */}
       <span
         aria-hidden="true"
@@ -509,7 +508,8 @@ export default function BottomNavigationBarOSN({
           px-1.5
 
           touch-pan-y
-        ">
+        "
+      >
         {/* =====================================================
             MOVABLE LIQUID GLASS PILL
         ===================================================== */}
@@ -551,7 +551,8 @@ export default function BottomNavigationBarOSN({
                 "linear-gradient(145deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.70) 48%, rgba(221,239,255,0.62) 100%)",
                 "rgba(255,255,255,0.72)",
               ].join(", "),
-            }}>
+            }}
+          >
             {/* TOP REFLECTION */}
             <span
               aria-hidden="true"
@@ -642,6 +643,7 @@ export default function BottomNavigationBarOSN({
 
           return (
             <Link
+              prefetch={false}
               key={item.name}
               ref={(element) => {
                 itemRefs.current[index] = element;
@@ -674,7 +676,8 @@ export default function BottomNavigationBarOSN({
 
                 focus-visible:ring-2
                 focus-visible:ring-white/50
-              ">
+              "
+            >
               <item.icon
                 className="
                   relative
@@ -724,7 +727,8 @@ export default function BottomNavigationBarOSN({
                     activeColorStrength > 0.5
                       ? "#04397D"
                       : "rgba(255,255,255,0.82)",
-                }}>
+                }}
+              >
                 {item.name}
               </span>
             </Link>

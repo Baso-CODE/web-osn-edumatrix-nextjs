@@ -33,10 +33,12 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({ selectedTag }) => {
         {breadcrumbs.map((breadcrumb, index) => (
           <span key={breadcrumb.link} className="flex items-center">
             <Link
+              prefetch={false}
               href={breadcrumb.link}
               className={`hover:text-[#FFD700] ${
                 index === breadcrumbs.length - 1 ? "font-bold" : ""
-              }`}>
+              }`}
+            >
               {breadcrumb.name}
             </Link>
             {index < breadcrumbs.length - 1 && (

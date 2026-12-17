@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/app/lib/serializeJsonLd";
 import YouTubeLitePlayer from "./youTubeLitePlayer";
 
 const YouTubeShortEmbed = () => {
@@ -51,7 +52,7 @@ const YouTubeShortEmbed = () => {
       ">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       {/* =====================================================

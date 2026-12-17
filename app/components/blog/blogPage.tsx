@@ -28,7 +28,11 @@ const BlogPage: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchPosts();
+    // Muat daftar awal; state loading sudah true sejak render pertama.
+    getAllIsDeletedArticleQuill()
+      .then((result) => setPosts(result.data || []))
+      .catch((error) => console.error("Error fetching posts:", error))
+      .finally(() => setLoading(false));
   }, []);
 
   const handleCategoryChange = (categoryId: string | number | null) => {

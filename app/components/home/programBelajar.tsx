@@ -10,12 +10,12 @@ import {
 import { TbMessageCircleQuestion } from "react-icons/tb";
 
 const icons = [
-  <AiOutlineBulb className="bg-transparent text-[#04397D]" />,
-  <AiOutlineCheckCircle className="bg-transparent text-orange-500" />,
-  <AiOutlineStar className="bg-transparent text-[#04397D]" />,
-  <AiOutlineUser className="bg-transparent text-orange-500" />,
-  <AiOutlineCheckSquare className="bg-transparent text-[#04397D]" />,
-  <TbMessageCircleQuestion className="bg-transparent text-orange-500" />,
+  <AiOutlineBulb key="AiOutlineBulb" className="bg-transparent text-[#04397D]" />,
+  <AiOutlineCheckCircle key="AiOutlineCheckCircle" className="bg-transparent text-orange-500" />,
+  <AiOutlineStar key="AiOutlineStar" className="bg-transparent text-[#04397D]" />,
+  <AiOutlineUser key="AiOutlineUser" className="bg-transparent text-orange-500" />,
+  <AiOutlineCheckSquare key="AiOutlineCheckSquare" className="bg-transparent text-[#04397D]" />,
+  <TbMessageCircleQuestion key="TbMessageCircleQuestion" className="bg-transparent text-orange-500" />,
 ];
 
 const cardBackgrounds = [

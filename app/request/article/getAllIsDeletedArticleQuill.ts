@@ -1,9 +1,10 @@
+import type { BlogPostItem } from "@/app/components/blog/blogsCard";
 import { baseUrlClient } from "../../utils/config";
 
 // Menentukan struktur data response API
 export interface ArticleQuillResponse {
-  data: any[];
-  [key: string]: any;
+  data: BlogPostItem[];
+  [key: string]: unknown;
 }
 
 export const getAllIsDeletedArticleQuill = async (

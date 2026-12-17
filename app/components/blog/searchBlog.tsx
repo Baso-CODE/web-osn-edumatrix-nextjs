@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getCategoryArticleRequestClient } from "@/app/request/article/getAllCategoryArticleRequest";
 import React, { useEffect, useState } from "react";
 import { FaSearch } from "react-icons/fa";
@@ -55,10 +56,13 @@ const SearchBlog: React.FC<SearchBlogProps> = ({ selectedTag, onSearch }) => {
       <div className="max-w-310 w-full mt-[15vh]">
         <Breadcrumb selectedTag={categories[activeIndex]?.name || "All"} />
         <div className="flex flex-col items-center">
-          <img
+          <Image
             src="/images/hero-blog-edm.webp"
+            width={1240}
+            height={400}
+            sizes="(max-width: 1240px) 100vw, 1240px"
             loading="lazy"
-            className="rounded-2xl w-full"
+            className="rounded-2xl w-full h-auto"
             alt="Edumatrix Indonesia - Bimbingan Belajar Terbaik dengan Fokus pada Persiapan OSN untuk Siswa Berprestasi. Platform Mobile yang Mudah Diakses dan Efisien."
           />
 

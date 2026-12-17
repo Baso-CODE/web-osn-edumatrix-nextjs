@@ -91,19 +91,22 @@ export default function SliderDesktop() {
           autoPlaySpeed={2600}
           arrows
           ssr
-          beforeChange={(nextSlide) => setActiveIndex(nextSlide)}>
+          beforeChange={(nextSlide) => setActiveIndex(nextSlide)}
+        >
           {items.map((item, idx) => {
             const isActive = idx === activeIndex;
 
             return (
               <Link
+                prefetch={false}
                 href={dynamicHref}
                 key={idx}
                 tabIndex={isActive ? 0 : -1}
                 aria-hidden={!isActive}
                 aria-label={`Konsultasi OSN via WhatsApp dengan ${activeContact.nama_cs} - Slide ${idx + 1}`}
                 onClick={handleClick}
-                className="block cursor-pointer">
+                className="block cursor-pointer"
+              >
                 <Image
                   src={item.src}
                   alt={item.alt}
